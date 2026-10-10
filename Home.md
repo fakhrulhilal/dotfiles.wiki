@@ -1,8 +1,7 @@
 # Dotfiles wiki
 
 Usage guides for the personal CLI tools in and a few setup notes. The pages are generated from
-[`docs/`](https://github.com/fakhrulhilal/dotfiles/blob/master/docs) in the repository, so send changes there, 
-not through the wiki editor.
+[`docs/`](https://github.com/fakhrulhilal/dotfiles/blob/master/docs) in the repository, so send changes there, not through the wiki editor.
 
 ## Tools
 
