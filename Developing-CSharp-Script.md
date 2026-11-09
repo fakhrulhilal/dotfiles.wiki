@@ -88,6 +88,12 @@ docker buildx build --load \
     --label org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
     -t iroel/webhook .
 docker image inspect iroel/webhook --format '{{.Architecture}} {{.Config.User}}'   # e.g. arm64 1654
+# build and push to container registry
+docker buildx build --builder multiarch --platform linux/amd64,linux/arm64 \
+    --build-arg SCRIPT_FILE=WebhookCli.cs --build-arg RUNTIME_VARIANT=chiseled --build-arg DISTRO=resolute \
+    --label org.opencontainers.image.revision=$(git rev-parse --short HEAD) \
+    --label org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
+    -t iroel/webhook:slim --push .
 
 # build and push to registry for all archs using docker compose file
 BUILD_TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ) GIT_COMMIT_SHA="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)" docker compose build --no-cache --builder multiarch --push
