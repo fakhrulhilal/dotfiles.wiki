@@ -70,8 +70,13 @@ docker build --build-arg SCRIPT_FILE=MyScriptCli.cs .
 # use another ubuntu distro
 docker build --build-arg SCRIPT_FILE=MyScriptCli.cs --build-arg DISTRO=resolute --tag myapp:resolute .
 
+# drop ICU and tzdata (~38 MB) when the script sets `#:property InvariantGlobalization=true`
+# and never converts time zones in code
+docker build --build-arg SCRIPT_FILE=MyScriptCli.cs --build-arg RUNTIME_VARIANT=chiseled .
+
 # using alpine image
 docker build --build-arg SCRIPT_FILE=MyScriptCli.cs --tag myapp:alpine -f alpine.Dockerfile .
+docker build --build-arg SCRIPT_FILE=MyScriptCli.cs --build-arg RUNTIME_VARIANT= --tag myapp:alpine -f alpine.Dockerfile .
 
 # build for all os arch
 docker buildx create --name multiarch --driver docker-container --use
