@@ -11,5 +11,6 @@
 **Guides**
 
 - [Developing C# scripts](Developing-CSharp-Script)
+- [.NET binary size](dotnet-binary-size-optimization)
 - [Tailscale](Connecting-to-Tailscale)
 - [Git SSH to the same server](Connecting-to-Git-SSH-to-Same-Server)
