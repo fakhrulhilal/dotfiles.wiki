@@ -5,6 +5,7 @@
 - [ClockifyCli](ClockifyCli)
 - [KafkaCli](KafkaCli)
 - [WebhookCli](WebhookCli)
+- [RepositoryCli](RepositoryCli)
 - [HashGenerator](HashGenerator)
 - [OidcClient](OidcClient)
 
